@@ -1,0 +1,25 @@
+{{ .Chart.Name }} Deployment Successful!
+
+
+1. Accessing the Application:
+{{- if contains "LoadBalancer" .Values.frontend.service.type }}
+   The TODO App is exposed via LoadBalancer.
+   You can access the UI at: http://localhost
+{{- else }}
+   The Service type is {{ .Values.frontend.service.type }}. 
+   To access the UI from your browser, run:
+   kubectl port-forward svc/{{ .Release.Name }}-web-svc 8080:5000
+   And then open: http://localhost:8080
+{{- end }}
+
+2. Verifying Components:
+   - To check pod status: kubectl get pods -l release={{ .Release.Name }}
+   - To check database persistence: kubectl get pvc
+
+3. Testing Data Persistence:
+   The MariaDB instance is running as a StatefulSet. 
+   You can safely restart the pod '{{ .Release.Name }}-db-0' 
+   and your data will remain intact on the persistent volume.
+
+Note: Make sure your API and Web components are pointing to the 
+correct internal DNS: {{ .Release.Name }}-db-headless

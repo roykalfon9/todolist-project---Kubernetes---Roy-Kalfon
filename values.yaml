@@ -1,0 +1,35 @@
+user: "Roy Kalfon" 
+
+frontend:
+  image: "ghcr.io/bennyro-mta/todolist:1.10"
+  replicaCount: 1
+  service:
+    type: LoadBalancer 
+    port: 80
+  env:
+    MYSQL_USER: "root"
+    MYSQL_DATABASE: "todo"
+    MYSQL_PASSWORD: "password123" 
+    MYSQL_ROOT_PASSWORD: "password123"
+    MYSQL_HOST: "my-todo-db-0.my-todo-db-headless" 
+    MYSQL_PORT: "3306"
+    apiBaseUrl: "http://localhost/api"
+
+backend:
+  image: "ghcr.io/bennyro-mta/todolist:1.10"
+  replicaCount: 1
+  service:
+    type: ClusterIP
+    port: 80
+  env:
+    MYSQL_USER: "root"
+    MYSQL_DATABASE: "todo"
+    MYSQL_PASSWORD: "password123"
+    MYSQL_ROOT_PASSWORD: "password123"
+    MYSQL_HOST: "my-todo-db-0.my-todo-db-headless"
+    MYSQL_PORT: "3306" 
+    apiBaseUrl: "/api"
+
+database:
+  image: "mariadb:10.5"
+  storageSize: 1Gi

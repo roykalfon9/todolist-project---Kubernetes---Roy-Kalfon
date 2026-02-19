@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-web"
+spec:
+  replicas: {{ .Values.frontend.replicaCount }}
+  selector:
+    matchLabels:
+      app: todo-web
+  template:
+    metadata:
+      labels:
+        app: todo-web
+    spec:
+      containers:
+      - name: web
+        image: "{{ .Values.frontend.image }}"
+        ports:
+        - containerPort: 5000
+        env:
+        - name: PORT
+          value: "5000"
+        - name: MYSQL_USER
+          value: "{{ .Values.frontend.env.MYSQL_USER }}"
+        - name: MYSQL_DATABASE
+          value: "{{ .Values.frontend.env.MYSQL_DATABASE }}"
+        - name: MYSQL_PASSWORD
+          value: "{{ .Values.frontend.env.MYSQL_PASSWORD }}"
+        - name: MYSQL_HOST
+          value: {{ .Values.frontend.env.MYSQL_HOST | quote }}
+        - name: MYSQL_ROOT_PASSWORD
+          value: "{{ .Values.frontend.env.MYSQL_ROOT_PASSWORD }}"
+        - name: MYSQL_PORT
+          value: "{{ .Values.frontend.env.MYSQL_PORT }}"
+        - name: apiBaseUrl
+          value: "{{ .Values.frontend.env.apiBaseUrl }}"

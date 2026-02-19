@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "{{ .Release.Name }}-api"
+spec:
+  replicas: {{ .Values.backend.replicaCount }}
+  selector:
+    matchLabels:
+      app: todo-api
+  template:
+    metadata:
+      labels:
+        app: todo-api
+    spec:
+      containers:
+      - name: api
+        image: "{{ .Values.backend.image }}"
+        ports:
+        - containerPort: 5000
+        env:
+        - name: PORT
+          value: "5000"
+        - name: MYSQL_USER
+          value: "{{ .Values.backend.env.MYSQL_USER }}"
+        - name: MYSQL_DATABASE
+          value: "{{ .Values.backend.env.MYSQL_DATABASE }}"
+        - name: MYSQL_PASSWORD
+          value: "{{ .Values.backend.env.MYSQL_PASSWORD }}"
+        - name: MYSQL_HOST
+          value: {{ .Values.backend.env.MYSQL_HOST | quote }}
+        - name: MYSQL_ROOT_PASSWORD
+          value: "{{ .Values.backend.env.MYSQL_ROOT_PASSWORD }}"
+        - name: MYSQL_PORT
+          value: "{{ .Values.backend.env.MYSQL_PORT }}"
+        - name: apiBaseUrl
+          value: "{{ .Values.backend.env.apiBaseUrl }}"
